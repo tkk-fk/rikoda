@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>ソプラノリコーダーの運指（ジャーマン式）</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#111827; --muted:#6b7280;
+    --ok:#111827; --off:#ffffff;
+    --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.08);
+    --hole: clamp(36px, 4vw, 54px);
+    --btn: clamp(54px, 8vw, 80px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "BIZ UDGothic", Arial, sans-serif;
+    display:flex; min-height:100svh; align-items:center; justify-content:center;
+  }
+  .app{
+    width:min(1100px, 96vw); padding: clamp(12px, 2vw, 20px);
+    display:grid; gap: clamp(12px, 2vw, 20px);
+    grid-template-columns: 1.2fr 1fr;
+  }
+  @media (max-width:900px){ .app{ grid-template-columns: 1fr; } }
+
+  .panel{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding: clamp(14px, 2vw, 24px);
+  }
+  .title{ font-weight:700; font-size: clamp(18px, 2.6vw, 24px); margin:0 0 10px; display:flex; gap:10px; align-items:center; }
+  .badge{ display:inline-block; background:#dcfce7; color:#065f46; font-weight:700; padding:.2em .6em; border-radius:999px; border:1px solid #86efac; }
+
+  .label{ margin:14px 0 8px; color:#6b7280; font-weight:700; }
+
+  .keys{
+    display:grid; gap: 12px;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .key{
+    height: var(--btn);
+    border-radius: 16px;
+    background:#eef2ff; color:#1e40af;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size: clamp(18px, 3vw, 24px);
+    border:2px solid #c7d2fe; cursor:pointer; user-select:none;
+    touch-action: manipulation;
+  }
+  .key:active{ transform: scale(.98); }
+  .key:focus-visible{ outline:3px solid #93c5fd; outline-offset:2px; }
+  /* 選択中のボタン */
+  .key.selected,
+  .key[aria-pressed="true"]{
+    background:#1e40af; color:#fff; border-color:#1e40af;
+    box-shadow:0 0 0 3px #c7d2fe inset;
+  }
+
+  .rec-wrap{ display:flex; align-items:center; justify-content:center; padding: clamp(8px, 1.4vw, 12px); }
+  .recorder{
+    position:relative;
+    width: clamp(150px, 26vw, 240px);
+    height: clamp(480px, 62vh, 720px);
+    border-radius: 36px;
+    background: linear-gradient(#ddd, #f7f7f7 40%, #e7e7e7);
+    margin:auto; box-shadow: inset 0 0 10px rgba(0,0,0,.15), 0 10px 30px rgba(0,0,0,.06);
+  }
+
+  /* 通常の穴 */
+  .hole{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width: var(--hole); height: var(--hole);
+    border-radius: 50%;
+    border: 3px solid #9ca3af;
+    background: var(--off);
+  }
+  .hole:not(.double).filled{ background: var(--ok); border-color: #111827; }
+
+  /* 親指ハーフホール */
+  .thumb.half{
+    background: linear-gradient(135deg, var(--ok) 0 50%, var(--off) 50% 100%);
+    border-color:#111827;
+  }
+  .thumb{
+    width: calc(var(--hole) * .8);
+    height: calc(var(--hole) * .8);
+    left: 18%; transform:none;
+    background: var(--off);
+    border: 3px solid #9ca3af;
+    border-radius: 50%;
+  }
+  .thumb.filled{ background: var(--ok); border-color:#111827; }
+
+  /* 6・7 の二重穴見た目 */
+  .hole.double{
+    display:flex; align-items:center; justify-content:center;
+    gap: calc(var(--hole) * 0.10);
+  }
+  .hole.double .sub{
+    box-sizing:border-box;
+    border: 3px solid #111827;
+    background: var(--off);
+    border-radius: 50%;
+  }
+  .hole.double .sub.large{  width: calc(var(--hole)*0.50); height: calc(var(--hole)*0.50); }
+  .hole.double .sub.small{  width: calc(var(--hole)*0.34); height: calc(var(--hole)*0.34); }
+  .hole.double.filled .sub{ background: var(--ok); }
+
+  /* 縦位置 */
+  .T   { top: 12%; }
+  .h1  { top: 22%; }
+  .h2  { top: 32%; }
+  .h3  { top: 42%; }
+  .h4  { top: 54%; }
+  .h5  { top: 64%; }
+  .h6  { top: 74%; }
+  .h7  { top: 84%; }
+</style>
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <h1 class="title">リコーダー運指表 <span class="badge">ジャーマン式</span></h1>
+
+      <div class="label">低い音（1オクターブ目）</div>
+      <div class="keys" id="keys-low">
+        <button class="key" data-note="C5">ド</button>
+        <button class="key" data-note="D5">レ</button>
+        <button class="key" data-note="E5">ミ</button>
+        <button class="key" data-note="F5">ファ</button>
+        <button class="key" data-note="G5">ソ</button>
+        <button class="key" data-note="A5">ラ</button>
+        <button class="key" data-note="B5">シ</button>
+      </div>
+
+      <div class="label">高い音（2オクターブ目）</div>
+      <div class="keys" id="keys-high">
+        <button class="key" data-note="C6">高ド</button>
+        <button class="key" data-note="D6">高レ</button>
+        <button class="key" data-note="E6">高ミ</button>
+        <button class="key" data-note="F6">高ファ</button>
+        <button class="key" data-note="G6">高ソ</button>
+        <button class="key" data-note="A6">高ラ</button>
+      </div>
+    </section>
+
+    <section class="panel rec-wrap">
+      <div class="recorder" aria-label="リコーダー運指図">
+        <div class="hole thumb T" id="T" title="T（親指／うしろ）"></div>
+        <div class="hole h1" id="H1" title="1（左 人さし指）"></div>
+        <div class="hole h2" id="H2" title="2（左 中指）"></div>
+        <div class="hole h3" id="H3" title="3（左 薬指）"></div>
+        <div class="hole h4" id="H4" title="4（右 人さし指）"></div>
+        <div class="hole h5" id="H5" title="5（右 中指）"></div>
+        <div class="hole h6 double" id="H6" title="6（右 薬指／二重穴）">
+          <span class="sub small"></span>
+          <span class="sub large"></span>
+        </div>
+        <div class="hole h7 double" id="H7" title="7（右 小指／二重穴）">
+          <span class="sub small"></span>
+          <span class="sub large"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+/* 指づかい（あなたの最新版のまま） */
+const FINGERINGS_GERMAN_LOW = {
+  "C5": {T:1, 1:1,2:1,3:1,4:1,5:1,6:1,7:1},
+  "D5": {T:1, 1:1,2:1,3:1,4:1,5:1,6:1,7:0},
+  "E5": {T:1, 1:1,2:1,3:1,4:1,5:1,6:0,7:0},
+  "F5": {T:1, 1:1,2:1,3:1,4:1,5:0,6:0,7:0},
+  "G5": {T:1, 1:1,2:1,3:1,4:0,5:0,6:0,7:0},
+  "A5": {T:1, 1:1,2:1,3:0,4:0,5:0,6:0,7:0},
+  "B5": {T:1, 1:1,2:0,3:0,4:0,5:0,6:0,7:0},
+};
+const FINGERINGS_GERMAN_HIGH = {
+  "C6": {T:1,   1:0,2:1,3:0,4:0,5:0,6:0,7:0},
+  "D6": {T:0,   1:0,2:1,3:0,4:0,5:0,6:0,7:0},
+  "E6": {T:0.5, 1:1,2:1,3:1,4:1,5:1,6:0,7:0},
+  "F6": {T:0.5, 1:1,2:1,3:1,4:1,5:0,6:0,7:0},
+  "G6": {T:0.5, 1:1,2:1,3:1,4:0,5:0,6:0,7:0},
+  "A6": {T:0.5, 1:1,2:1,3:0,4:0,5:0,6:0,7:0},
+};
+
+const holes = {
+  T:  document.getElementById('T'),
+  1:  document.getElementById('H1'),
+  2:  document.getElementById('H2'),
+  3:  document.getElementById('H3'),
+  4:  document.getElementById('H4'),
+  5:  document.getElementById('H5'),
+  6:  document.getElementById('H6'),
+  7:  document.getElementById('H7'),
+};
+
+// 全ボタン取得＆バインド
+const allKeys = document.querySelectorAll('.key');
+function bindKeys(containerId){
+  document.querySelectorAll(`#${containerId} .key`).forEach(btn=>{
+    btn.addEventListener('click', ()=> showFingering(btn.dataset.note));
+  });
+}
+bindKeys('keys-low'); bindKeys('keys-high');
+
+// 選択ハイライト
+function setActiveKey(note){
+  allKeys.forEach(k=>{
+    const on = k.dataset.note === note;
+    k.classList.toggle('selected', on);
+    k.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+// 表示更新（単一定義）
+function showFingering(note){
+  const f = FINGERINGS_GERMAN_LOW[note] || FINGERINGS_GERMAN_HIGH[note];
+  if(!f) return;
+
+  Object.values(holes).forEach(el => el.classList.remove('filled','half'));
+
+  // 親指 T: 0 開 / 0.5 半 / 1 閉
+  if('T' in f){
+    const v = f.T;
+    if(v === 1) holes.T.classList.add('filled');
+    else if(v === 0.5) holes.T.classList.add('half');
+  }
+  for(let i=1;i<=7;i++){
+    holes[i].classList.toggle('filled', !!(f[i] ?? 0));
+  }
+
+  setActiveKey(note);
+}
+
+// 初期表示
+showFingering('G5');
+</script>
+</body>
+</html>
